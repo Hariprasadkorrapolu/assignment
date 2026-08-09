@@ -1,0 +1,33 @@
+actions:
+  - name: triggerWorkflowRun
+    definition:
+      kind: synchronous
+      handler: "{{ACTION_BASE_URL}}/api/graphql"
+      forward_client_headers: true
+    permissions:
+      - role: owner
+      - role: editor
+  - name: approveStep
+    definition:
+      kind: synchronous
+      handler: "{{ACTION_BASE_URL}}/api/graphql"
+      forward_client_headers: true
+    permissions:
+      - role: owner
+      - role: editor
+custom_types:
+  enums: []
+  input_objects: []
+  objects:
+    - name: WorkflowRunOutput
+      fields:
+        - name: id
+          type: String!
+        - name: status
+          type: String!
+    - name: ApproveStepOutput
+      fields:
+        - name: id
+          type: String!
+        - name: status
+          type: String!
